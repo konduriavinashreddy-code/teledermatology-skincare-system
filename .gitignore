@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+users.db
+skin_env/
+train_val_test_sets6/
+dataset_dir/
+images_to_predict/
+nul
+.env
+server.log

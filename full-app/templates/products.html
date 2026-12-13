@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}DermaCare AI | Products{% endblock %}
+{% block content %}
+<div class="wrap app-page">
+  <div class="page-heading">
+    <span class="eyebrow">YOUR SKIN JOURNAL / {% if saved_only %}SAVED{% else %}PRODUCT DIRECTORY{% endif %}</span>
+    <h1>{% if saved_only %}A shortlist for later.{% else %}Browse by what matters.{% endif %}</h1>
+    <p>{% if saved_only %}Keep product ideas in one place while you compare ingredients, preferences and budget.{% else %}A small, clearly labeled demo catalog. Marketplace buttons open searches, not verified individual listings.{% endif %}</p>
+  </div>
+
+  <div id="filterBar">
+    <div class="filter-bar">
+      <label class="search-field"><span>&#8981;</span><input id="q" placeholder="Search the catalog" aria-label="Search products"/></label>
+      <select id="cat" aria-label="Product category">
+        <option value="">All categories</option>
+        {% for c in ['cleanser','face wash','moisturizer','sunscreen','serum','acne care','toner','dark spot care','eye care','lip care','body care'] %}
+        <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+      <select class="sort-select" id="sort" aria-label="Sort products">
+        <option value="recommended">Recommended</option>
+        <option value="price_low">Price: low to high</option>
+        <option value="price_high">Price: high to low</option>
+        <option value="rating">Rating</option>
+      </select>
+      <label class="filter-check"><input type="checkbox" id="fragrance"/> Fragrance-free</label>
+      <label class="filter-check"><input type="checkbox" id="vegan"/> Vegan</label>
+    </div>
+  </div>
+
+  <div class="error-note" id="prodError" style="display:none"></div>
+  <div class="product-grid" id="productGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    {% if saved_only %}<h2>Your saved products will live here.</h2><p>Save items from the product directory to build a shortlist.</p><a class="text-link" href="{{ url_for('products_page') }}">Browse products</a>
+    {% else %}<p>No products match these filters.</p>{% endif %}
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/productcard.js') }}"></script>
+<script>
+const SAVED_ONLY = {{ 'true' if saved_only else 'false' }};
+const state = { q: '', cat: '', sort: 'recommended', fragrance: false, vegan: false };
+let allItems = [];
+
+function render() {
+  let items = [...allItems];
+  if (state.q) {
+    const s = state.q.toLowerCase();
+    items = items.filter(p => (p.name + ' ' + p.brand + ' ' + p.description).toLowerCase().includes(s));
+  }
+  if (state.cat) items = items.filter(p => p.category === state.cat);
+  if (state.fragrance) items = items.filter(p => p.fragrance_free);
+  if (state.vegan) items = items.filter(p => p.vegan);
+  items.sort((a, b) => {
+    switch (state.sort) {
+      case 'price_low': return a.price - b.price;
+      case 'price_high': return b.price - a.price;
+      case 'rating': return (b.rating || 0) - (a.rating || 0);
+      default: return (b.match_score || 0) - (a.match_score || 0);
+    }
+  });
+  document.getElementById('productGrid').innerHTML = items.map(p => productCardHTML(p)).join('');
+  document.getElementById('emptyState').style.display = items.length ? 'none' : 'block';
+}
+
+async function load() {
+  try {
+    const url = SAVED_ONLY ? '/api/products/saved' : '/api/products';
+    allItems = await (await fetch(url)).json();
+    if (!SAVED_ONLY) {
+      document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+      document.getElementById('cat').addEventListener('change', e => { state.cat = e.target.value; render(); });
+      document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+      document.getElementById('fragrance').addEventListener('change', e => { state.fragrance = e.target.checked; render(); });
+      document.getElementById('vegan').addEventListener('change', e => { state.vegan = e.target.checked; render(); });
+    } else {
+      document.getElementById('filterBar').style.display = 'none';
+    }
+    render();
+  } catch (e) {
+    const el = document.getElementById('prodError');
+    el.textContent = 'Could not load products.';
+    el.style.display = 'block';
+  }
+}
+load();
+</script>
+{% endblock %}

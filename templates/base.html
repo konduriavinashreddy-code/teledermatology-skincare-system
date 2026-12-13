@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f8f3" />
+  <meta name="description" content="Thoughtful image-based skin-care observations and a routine tailored to you." />
+  <title>{% block title %}DermaCare AI | A clearer routine starts here{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span><span>derma<span>care</span><small>AI SKIN JOURNAL</small></span></a>
+  <button class="menu-toggle icon-button" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+  <nav class="nav-links">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('analyze') }}">Analyze</a>
+      <a href="{{ url_for('products_page') }}">Products</a>
+      <a href="{{ url_for('saved_page') }}">Saved</a>
+      <a href="{{ url_for('history') }}">History</a>
+      <a href="{{ url_for('logout') }}" class="nav-signout" style="border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;padding:8px 0">Sign out</a>
+      <a class="button button-dark nav-cta" href="{{ url_for('analyze') }}">New check-in</a>
+    {% else %}
+      <a href="{{ url_for('index') }}#how">How it works</a>
+      <a href="{{ url_for('index') }}#safety">Safety</a>
+      <a href="{{ url_for('index') }}#products">Products</a>
+      <a class="nav-login" href="{{ url_for('login') }}">Log in</a>
+      <a class="button button-dark nav-cta" href="{{ url_for('register') }}">Get started <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+    {% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer"><span>&copy; 2026 DermaCare AI</span><span>Careful observations. No diagnoses.</span></footer>
+
+{% if current_user.is_authenticated %}
+<!-- Skincare assistant chatbot -->
+<div class="assistant-widget" id="assistantWidget">
+  <button class="assistant-launcher" id="assistantLauncher" aria-label="Open skincare assistant">
+    <svg id="launcherIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+    <span>Skin assistant</span>
+  </button>
+  <section class="assistant-panel" id="assistantPanel" style="display:none" aria-label="Skincare assistant">
+    <header class="assistant-header">
+      <span class="assistant-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/><path d="M9 18h6"/></svg></span>
+      <div class="assistant-title"><strong>Skin care assistant</strong><span><i></i> <span id="assistantStatus">Here to help</span></span></div>
+      <button type="button" class="assistant-header-button" id="assistantReset" aria-label="Start a new conversation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></button>
+      <button type="button" class="assistant-header-button" id="assistantClose" aria-label="Close assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </header>
+    <div class="assistant-message-list" id="assistantMessages" aria-live="polite"></div>
+    <div class="assistant-actions">
+      <div class="assistant-quick-actions">
+        <button data-quiz>&#129516; Skin quiz - 5 questions</button>
+        <button data-quick="how do I analyze a photo?">&#128247; How to analyze</button>
+        <button data-quick="give me a simple routine">&#9728;&#65039; Simple routine</button>
+        <button data-quick="when should I see a dermatologist?">&#128737;&#65039; See a doctor?</button>
+      </div>
+      <form class="assistant-composer" id="assistantForm">
+        <input id="assistantInput" type="text" placeholder="Ask about skin care..." autocomplete="off" />
+        <button type="submit" aria-label="Send message"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+      </form>
+      <p class="assistant-disclaimer">General guidance only - not medical advice.</p>
+    </div>
+  </section>
+</div>
+<script src="{{ url_for('static', filename='js/productcard.js') }}"></script>
+<script>
+(function () {
+  const panel = document.getElementById('assistantPanel');
+  const launcher = document.getElementById('assistantLauncher');
+  const messages = document.getElementById('assistantMessages');
+  const input = document.getElementById('assistantInput');
+  const status = document.getElementById('assistantStatus');
+  let open = false, busy = false;
+
+  // ---- skin quiz state ----
+  const QUIZ = [
+    { key: 'skin_type', q: 'First - how would you describe your skin type?',
+      options: [['Oily', 'oily'], ['Dry', 'dry'], ['Combination', 'combination'],
+                ['Sensitive', 'sensitive'], ['Normal', 'normal']] },
+    { key: 'concern', q: 'What is your main skin concern right now?',
+      options: [['Acne & breakouts', 'acne'], ['Eczema, itching or rashes', 'eczema'],
+                ['Rosacea or redness', 'rosacea'], ['Dryness & flaking', 'dryness'],
+                ['Dark spots & pigmentation', 'pigmentation'],
+                ['Signs of aging', 'aging'], ['General everyday care', 'general']] },
+    { key: 'sensitivity', q: 'How reactive is your skin to new products?',
+      options: [['Very sensitive - stings easily', 'very'],
+                ['Sometimes reactive', 'sometimes'],
+                ['Rarely sensitive', 'rarely'], ['Not sure', 'unsure']] },
+    { key: 'goal', q: 'What is your main goal?',
+      options: [['Deep hydration', 'hydration'], ['Brightening & even tone', 'brightening'],
+                ['Clarity & fewer breakouts', 'clarity'], ['Soothing & calming', 'soothing'],
+                ['Anti-aging & firmness', 'anti_aging']] },
+    { key: 'budget', q: 'Preferred budget per product?',
+      options: [['Under ₹500', 'low'], ['₹500 - ₹1000', 'mid'],
+                ['₹1000 and above', 'high'], ['No preference', 'any']] },
+  ];
+  let quiz = null; // {step, answers}
+
+  function optionKeywords(label, value) {
+    const words = label.toLowerCase().replace(/&/g, ' ').split(/[^a-z0-9]+/)
+      .filter(w => w.length > 2 && !['and', 'the', 'for', 'with'].includes(w));
+    return words.concat(value.replace(/_/g, ' ').split(' '));
+  }
+
+  function matchQuizText(text) {
+    if (!quiz || quiz.step >= QUIZ.length) return null;
+    const t = text.toLowerCase();
+    for (const [label, value] of QUIZ[quiz.step].options) {
+      for (const k of optionKeywords(label, value)) {
+        const re = new RegExp('(^|[^a-z0-9])' + k + '([^a-z0-9]|$)');
+        if (re.test(t)) return value;
+      }
+    }
+    return null;
+  }
+
+  function askQuizStep() {
+    const step = QUIZ[quiz.step];
+    const chips = step.options.map(([label, value]) =>
+      `<button type="button" class="assistant-option" data-opt="${value}">${label}</button>`).join('');
+    addMessage('assistant', step.q + '<div class="assistant-options">' + chips + '</div>');
+  }
+
+  function startQuiz() {
+    quiz = { step: 0, answers: {} };
+    addMessage('assistant', 'Great choice! I\'ll ask 5 quick questions to find products that suit you. You can tap an option or just type your answer.');
+    askQuizStep();
+  }
+
+  async function submitQuiz() {
+    busy = true; status.textContent = 'Finding matches…';
+    try {
+      const res = await fetch('/api/chat/quiz', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(quiz.answers)
+      });
+      const data = await res.json();
+      addMessage('assistant', (data.reply || '').replace(/</g, '&lt;') + productCards(data.products));
+    } catch (e) {
+      addMessage('assistant', 'Sorry, something went wrong. Please try again.');
+    }
+    quiz = null;
+    busy = false; status.textContent = 'Here to help';
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function handleQuizAnswer(value) {
+    const step = QUIZ[quiz.step];
+    const label = step.options.find(([, v]) => v === value)?.[0] || value;
+    addMessage('user', label);
+    quiz.answers[step.key] = value;
+    quiz.step += 1;
+    if (quiz.step < QUIZ.length) askQuizStep();
+    else submitQuiz();
+  }
+
+  function addMessage(from, html) {
+    const wrap = document.createElement('div');
+    wrap.className = 'assistant-message ' + from;
+    if (from === 'assistant') {
+      wrap.innerHTML = '<span class="assistant-message-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></span>';
+    }
+    const bubble = document.createElement('div');
+    bubble.className = 'assistant-bubble';
+    bubble.innerHTML = html;
+    wrap.appendChild(bubble);
+    messages.appendChild(wrap);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function productCards(products) {
+    if (!products || !products.length) return '';
+    return '<div style="display:grid;gap:8px;margin-top:8px">' +
+      products.map(p => {
+        const score = p.match_score != null
+          ? '<span style="color:#3c6844;font-weight:700">' + p.match_score + '% match</span>' : '';
+        const reasons = (p.reasons || []).length
+          ? '<small style="display:block;margin-top:4px;color:#718171">' +
+            p.reasons.slice(0, 2).map(r => '✓ ' + String(r).replace(/</g, '&lt;')).join(' · ') + '</small>' : '';
+        const img = p.image_url
+          ? '<img class="assistant-product-image" src="' + p.image_url + '" alt="' + String(p.name || '').replace(/"/g, '&quot;') + '" loading="lazy"/>' : '';
+        return '<div class="assistant-product">' + img +
+          '<div class="assistant-product-heading"><b>' +
+          (p.name || '') + '</b></div><p>' + (p.description || '') + '</p>' +
+          '<div class="assistant-product-meta"><b>' + (p.currency || '₹') + p.price + '</b>' + score + '</div>' +
+          reasons +
+          '<div class="assistant-product-links"><a href="' + p.amazon_url + '" target="_blank" rel="noreferrer">Amazon</a>' +
+          '<a href="' + p.flipkart_url + '" target="_blank" rel="noreferrer">Flipkart</a></div></div>';
+      }).join('') + '</div>';
+  }
+
+  async function send(text) {
+    if (busy || !text.trim()) return;
+    // quiz mode: interpret the message as an answer to the current question
+    if (quiz && quiz.step < QUIZ.length) {
+      const value = matchQuizText(text);
+      if (value) { handleQuizAnswer(value); return; }
+      addMessage('assistant', 'I didn\'t quite catch that - please tap one of the options below:');
+      askQuizStep();
+      return;
+    }
+    busy = true; status.textContent = 'Thinking…';
+    addMessage('user', text.replace(/</g, '&lt;'));
+    input.value = '';
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      addMessage('assistant', (data.reply || '').replace(/</g, '&lt;') + productCards(data.products));
+    } catch (e) {
+      addMessage('assistant', 'Sorry, something went wrong. Please try again.');
+    }
+    busy = false; status.textContent = 'Here to help';
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  launcher.onclick = () => {
+    open = !open;
+    panel.style.display = open ? 'flex' : 'none';
+    launcher.classList.toggle('is-open', open);
+    launcher.querySelector('span').textContent = open ? '' : 'Skin assistant';
+    if (open && !messages.children.length) {
+      addMessage('assistant', 'Hi! I\'m your skincare guide. Tap "Skin quiz" and I\'ll ask 5 quick questions to recommend products for you - or ask me anything about routines and observations.');
+      input.focus();
+    }
+  };
+  document.getElementById('assistantClose').onclick = () => { open = false; panel.style.display = 'none'; launcher.classList.remove('is-open'); launcher.querySelector('span').textContent = 'Skin assistant'; };
+  document.getElementById('assistantReset').onclick = () => { quiz = null; messages.innerHTML = ''; addMessage('assistant', 'Fresh start! Try the Skin quiz for personalized picks, or ask me about routines and observations.'); };
+  document.getElementById('assistantForm').onsubmit = e => { e.preventDefault(); send(input.value); };
+  document.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => send(b.dataset.quick));
+  document.querySelectorAll('[data-quiz]').forEach(b => b.onclick = () => { if (!busy) startQuiz(); });
+  messages.addEventListener('click', e => {
+    const btn = e.target.closest('.assistant-option');
+    if (btn && quiz && quiz.step < QUIZ.length && !busy) handleQuizAnswer(btn.dataset.opt);
+  });
+})();
+</script>
+{% endif %}
+</body>
+</html>

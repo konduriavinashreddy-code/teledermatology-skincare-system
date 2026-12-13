@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}DermaCare AI | {% if mode == 'login' %}Sign in{% else %}Create account{% endif %}{% endblock %}
+{% block content %}
+<section class="auth-page wrap">
+  <div class="auth-aside">
+    <span class="eyebrow">DERMACARE AI / YOUR JOURNAL</span>
+    <h1>{% if mode == 'register' %}Good care<br /><em>starts with noticing.</em>{% else %}A little more<br /><em>in tune with you.</em>{% endif %}</h1>
+    <p>Your skin-care notes, routine and preferences, all in one private place.</p>
+    <span class="auth-aside-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Your photos stay private and are never used for model training.</span>
+  </div>
+  <form class="auth-form" method="POST">
+    <span class="eyebrow">{% if mode == 'register' %}MAKE YOURSELF AT HOME{% else %}WELCOME BACK{% endif %}</span>
+    <h2>{% if mode == 'register' %}Create your account{% else %}Sign in to your journal{% endif %}</h2>
+    <p>{% if mode == 'register' %}Your routine begins with a few details.{% else %}Pick up where your routine left off.{% endif %}</p>
+    {% if error %}<div class="error-note" role="alert">{{ error }}</div>{% endif %}
+
+    <label>Username
+      <input name="username" required autocomplete="username" placeholder="yourname" />
+    </label>
+
+    {% if mode == 'register' %}
+    <label>Email address
+      <input name="email" required type="email" autocomplete="email" placeholder="you@example.com" />
+    </label>
+    {% endif %}
+
+    <label>Password
+      <input name="password" required {% if mode == 'register' %}minlength="6"{% endif %} type="password" autocomplete="{% if mode == 'login' %}current-password{% else %}new-password{% endif %}" placeholder="{% if mode == 'register' %}At least 6 characters{% else %}Your password{% endif %}" />
+    </label>
+    {% if mode == 'register' %}<p class="field-hint">Use 6 characters or more for your password.</p>{% endif %}
+
+    <button class="button button-dark full-button" type="submit">{% if mode == 'register' %}Create my account{% else %}Sign in{% endif %} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
+    <p class="auth-switch">{% if mode == 'register' %}Already have an account?{% else %}New to DermaCare?{% endif %} <a href="{{ url_for('register' if mode == 'login' else 'login') }}">{% if mode == 'register' %}Sign in{% else %}Create an account{% endif %}</a></p>
+  </form>
+</section>
+{% endblock %}

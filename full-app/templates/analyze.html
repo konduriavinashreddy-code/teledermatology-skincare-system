@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% block title %}DermaCare AI | Analyze{% endblock %}
+{% block content %}
+<div class="wrap app-page analyze-page">
+  <div class="page-heading">
+    <span class="eyebrow">YOUR SKIN JOURNAL / IMAGE CHECK-IN</span>
+    <h1>Start with a clear photo.</h1>
+    <p>Use a recent, unfiltered image in soft, even light. Your image is checked for quality before any observations are generated.</p>
+  </div>
+
+  <div class="analyze-layout">
+    <section class="upload-panel">
+      <!-- camera stage -->
+      <div class="camera-stage" id="cameraStage" style="display:none">
+        <video id="webcamVideo" autoplay playsinline muted aria-label="Live camera preview"></video>
+        <div class="face-guide"></div>
+        <button class="camera-close icon-button" id="cameraClose" aria-label="Close camera"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button class="capture-button" id="captureBtn"><span></span>Capture photo</button>
+      </div>
+
+      <!-- preview stage -->
+      <div class="preview-stage" id="previewStage" style="display:none">
+        <img id="previewImg" alt="Selected image preview" />
+        <button class="preview-remove icon-button" id="previewRemove" aria-label="Choose another image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <span class="preview-caption"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Ready for analysis</span>
+      </div>
+
+      <!-- dropzone -->
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+        <span class="drop-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+        <b>Drop your image here</b>
+        <span>or <u>browse your files</u></span>
+        <small>JPG, PNG or WEBP · max 10 MB</small>
+      </label>
+
+      <div class="error-note" id="errorNote" role="alert" style="display:none"></div>
+
+      <div class="upload-actions">
+        <button class="button button-dark" id="analyzeBtn" style="display:none">
+          <span class="spinner" id="analyzeSpinner" style="display:none"></span>
+          <span id="analyzeLabel">Check image &amp; analyze <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+        </button>
+        <label class="button button-dark choose-file" id="chooseBtn" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><path d="M19 16v3"/><path d="M16 19h6"/></svg> Choose a photo<input type="file" id="fileInput2" accept="image/jpeg,image/png,image/webp" /></label>
+        <button class="button button-outline" id="cameraBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Use camera</button>
+      </div>
+      <div class="guidance-list">
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Face centered, no filters</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Even light, no backlight</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Steady, unoccluded view</span>
+      </div>
+    </section>
+
+    <aside class="analysis-aside">
+      <div class="aside-number">01 <span>/ 03</span></div>
+      <h3>A thoughtful<br /><em>first impression.</em></h3>
+      <p>We check your photo, detect the face and estimate visible skin conditions with confidence scores. Results are cautious visual observations, never a diagnosis.</p>
+      <div class="aside-rule"></div>
+      <div class="aside-safety"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Good to know</b>Image quality and confidence are shown alongside every result.</span></div>
+      <p class="tiny-note">Avoid including other people or identifying details in your photo. Images are not used for model training.</p>
+    </aside>
+  </div>
+
+  <p class="disclaimer-line"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>DermaCare AI provides image-based skin observations and general product recommendations. It is not a medical diagnostic tool and should not replace professional medical advice.</p>
+
+  <!-- ============ RESULTS ============ -->
+  <div class="analysis-result" id="results" style="display:none">
+    <div class="results-head">
+      <div>
+        <span class="eyebrow">YOUR SKIN JOURNAL / IMAGE CHECK-IN</span>
+        <h1>What we can observe.</h1>
+        <p id="resultDate"></p>
+      </div>
+      <button class="button button-outline" id="newCheckin">New check-in <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
+    </div>
+
+    <div class="notice-demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><div><b id="demoBadge">IMAGE-BASED OBSERVATIONS</b><span id="demoNotice">These observations are image-based and should not be treated as a diagnosis.</span></div></div>
+
+    <div class="result-overview">
+      <div class="confidence-box">
+        <span class="eyebrow">TOP MATCH</span>
+        <strong id="topDiagnosis">-<small>%</small></strong>
+        <div class="confidence-track"><i id="topBar" style="width:0%"></i></div>
+        <span id="topLabel">Image-based estimate</span>
+      </div>
+      <div class="type-box">
+        <span class="eyebrow">SKIN TYPE ESTIMATE</span>
+        <h2 id="skinType">-</h2>
+        <p>A cautious estimate based on this image only.</p>
+        <span class="quality-tag" id="faceTag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span id="faceText"></span></span>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div><span class="eyebrow">VISIBLE CHARACTERISTICS</span><h2>A few things we noticed.</h2></div>
+      <span>Image observations only</span>
+    </div>
+    <div class="observations-grid" id="probBars"></div>
+
+    <div class="section-heading">
+      <div><span class="eyebrow">RECOMMENDATIONS FOR THIS CHECK-IN</span><h2>Product ideas for your results.</h2></div>
+      <a class="text-link" href="{{ url_for('products_page') }}">Browse all <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <div class="product-grid" id="products"></div>
+
+    <div class="routine-band">
+      <div><span class="eyebrow">A GENTLE PLACE TO BEGIN</span><h2>Keep the routine<br /><em>simple and steady.</em></h2><p>Consider a gentle cleanser, a comfortable moisturizer, and broad-spectrum sun protection in the daytime. Add one new product at a time and patch test first.</p></div>
+      <div class="routine-steps">
+        <div><span>AM</span><p><b>Cleanse gently</b><small>Skip scrubbing; rinse with lukewarm water.</small></p></div>
+        <div><span>AM</span><p><b>Moisturize + protect</b><small>Choose a broad-spectrum sunscreen for daytime.</small></p></div>
+        <div><span>PM</span><p><b>Cleanse + moisturize</b><small>Let comfort guide the routine; avoid over-layering.</small></p></div>
+      </div>
+    </div>
+
+    <div class="medical-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><p>DermaCare AI provides image-based skin observations and general product recommendations. It is not a medical diagnostic tool and should not replace professional medical advice. Consult a qualified dermatologist for persistent, severe, painful, rapidly changing, bleeding or otherwise concerning skin issues.</p></div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/productcard.js') }}"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CLASS_LABELS = {
+  acne: 'Acne-like features', carcinoma: 'Carcinoma-like lesion',
+  eczema: 'Eczema-like features', keratosis: 'Keratosis-like lesions',
+  milia: 'Milia-like bumps', rosacea: 'Rosacea-like redness'
+};
+let currentFile = null;
+let previewUrl = null;
+let stream = null;
+const MAX_SIZE = 10 * 1024 * 1024;
+
+// ---------- file picking ----------
+function pick(file) {
+  hideError();
+  if (!file || !file.type.startsWith('image/')) { showError('Choose a JPG, PNG, or WEBP image.'); return; }
+  if (file.size > MAX_SIZE) { showError('This image is larger than 10 MB.'); return; }
+  stopCamera();
+  currentFile = file;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(file);
+  $('previewImg').src = previewUrl;
+  $('previewStage').style.display = 'block';
+  $('dropzone').style.display = 'none';
+  $('analyzeBtn').style.display = 'inline-flex';
+  $('chooseBtn').style.display = 'none';
+  $('cameraBtn').style.display = 'none';
+}
+
+$('fileInput').addEventListener('change', e => e.target.files[0] && pick(e.target.files[0]));
+$('fileInput2').addEventListener('change', e => e.target.files[0] && pick(e.target.files[0]));
+$('chooseBtn').querySelector('input').addEventListener('click', e => e.stopPropagation());
+
+// drag & drop on dropzone
+const dz = $('dropzone');
+['dragover','dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.style.borderColor = '#78947b'; }));
+['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.style.borderColor = ''; }));
+dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) pick(f); });
+
+$('previewRemove').onclick = resetUpload;
+$('newCheckin').onclick = () => { resetUpload(); window.scrollTo({top:0,behavior:'smooth'}); };
+
+function resetUpload() {
+  currentFile = null;
+  if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  $('previewStage').style.display = 'none';
+  $('dropzone').style.display = 'flex';
+  $('analyzeBtn').style.display = 'none';
+  $('chooseBtn').style.display = 'inline-flex';
+  $('cameraBtn').style.display = 'inline-flex';
+  $('results').style.display = 'none';
+}
+
+// ---------- camera ----------
+$('cameraBtn').onclick = async () => {
+  hideError();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    $('webcamVideo').srcObject = stream;
+    $('cameraStage').style.display = 'block';
+    $('dropzone').style.display = 'none';
+    $('chooseBtn').style.display = 'none';
+    $('cameraBtn').style.display = 'none';
+  } catch (err) {
+    showError('Camera access was unavailable. Check browser permission or choose a photo instead.');
+  }
+};
+
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('cameraStage').style.display = 'none';
+  if (!currentFile) {
+    $('dropzone').style.display = 'flex';
+    $('chooseBtn').style.display = 'inline-flex';
+    $('cameraBtn').style.display = 'inline-flex';
+  }
+}
+$('cameraClose').onclick = stopCamera;
+
+$('captureBtn').onclick = () => {
+  const v = $('webcamVideo');
+  const canvas = document.createElement('canvas');
+  canvas.width = v.videoWidth; canvas.height = v.videoHeight;
+  canvas.getContext('2d').drawImage(v, 0, 0);
+  canvas.toBlob(blob => {
+    stopCamera();
+    if (blob) pick(new File([blob], 'camera-capture.jpg', { type: 'image/jpeg' }));
+  }, 'image/jpeg', 0.92);
+};
+
+// ---------- analyze ----------
+$('analyzeBtn').onclick = async () => {
+  if (!currentFile) return;
+  $('analyzeBtn').disabled = true;
+  $('analyzeSpinner').style.display = 'inline-block';
+  $('analyzeLabel').innerHTML = 'Checking image...';
+  hideError();
+
+  const fd = new FormData();
+  fd.append('image', currentFile, currentFile.name || 'skin.jpg');
+  try {
+    const res = await fetch('{{ url_for("api_predict") }}', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Analysis failed');
+    renderResults(data);
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    $('analyzeBtn').disabled = false;
+    $('analyzeSpinner').style.display = 'none';
+    $('analyzeLabel').innerHTML = 'Check image &amp; analyze <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+  }
+};
+
+function severity(pct) {
+  if (pct < 40) return 'low';
+  if (pct < 60) return 'mild';
+  if (pct < 80) return 'moderate';
+  return 'high';
+}
+
+function renderResults(d) {
+  const probs = d.probabilities || [];
+  const top = probs[0] || { class: d.diagnosis || 'unknown', percent: d.confidence || 0 };
+  const confFrac = Math.min(1, (top.percent || 0) / 100);
+
+  $('demoBadge').textContent = d.model_available === false ? 'DEMO MODE · SIMULATED OUTPUT' : 'IMAGE-BASED OBSERVATIONS';
+  $('demoNotice').textContent = d.model_available === false
+    ? 'Trained model weights are not loaded yet - showing skin-type estimate only.'
+    : 'These observations are image-based and should not be treated as a diagnosis.';
+
+  $('resultDate').textContent = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+  $('topDiagnosis').innerHTML = `${(top.percent || 0).toFixed(0)}<small>%</small>`;
+  $('topLabel').textContent = CLASS_LABELS[top.class] || top.class;
+  requestAnimationFrame(() => { $('topBar').style.width = `${confFrac * 100}%`; });
+
+  $('skinType').textContent = (d.skin_type || 'unknown').replaceAll('_', ' ');
+  $('faceText').textContent = d.face_detected ? 'Face detected & analyzed' : 'Full image analyzed';
+
+  $('probBars').innerHTML = probs.length ? probs.map(p => `
+    <article class="observation">
+      <div class="observation-top"><b>${CLASS_LABELS[p.class] || p.class}</b><span>${severity(p.percent)}</span></div>
+      <div class="observation-bar"><i style="width:${p.percent}%"></i></div>
+      <div class="observation-bottom"><span>Visible features may be consistent with this observation.</span><b>${p.percent.toFixed(1)}%</b></div>
+    </article>`).join('')
+    : '<p class="empty-state">No diagnosis available until trained model weights are added.</p>';
+
+  const products = d.products || [];
+  $('products').innerHTML = products.length
+    ? products.map(p => productCardHTML(p)).join('')
+    : (d.recommendations || []).map(r => `
+    <article class="product-card">
+      <div class="product-card-body"><h3 style="font-size:13px">${r}</h3><div class="product-meta"><b>general guidance</b></div></div>
+    </article>`).join('');
+
+  $('results').style.display = 'block';
+  $('results').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showError(msg) {
+  $('errorNote').innerHTML = msg;
+  $('errorNote').style.display = 'block';
+}
+function hideError() { $('errorNote').style.display = 'none'; }
+</script>
+{% endblock %}

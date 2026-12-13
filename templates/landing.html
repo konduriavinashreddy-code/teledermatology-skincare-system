@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> SKINCARE, WITH A LITTLE MORE CLARITY</span>
+    <h1>Understand your skin.<br /><em>Build a better routine.</em></h1>
+    <p>Thoughtful image-based observations and a daily ritual shaped around what matters to you.</p>
+    <div class="hero-actions">
+      <a class="button button-dark" href="{{ url_for('register') }}">Start your skin journal <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a class="text-link" href="#how">See how it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></a>
+    </div>
+    <div class="hero-footnote">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Private by design</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg> Not a medical diagnosis</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1100&q=85" alt="Woman enjoying a quiet skincare moment" />
+    <div class="visual-stamp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>Small steps.<br />More considered care.</span></div>
+    <div class="visual-note"><span class="live-dot"></span> YOUR SKIN JOURNAL, STARTS HERE</div>
+  </div>
+</section>
+
+<section class="trust-strip"><div class="wrap trust-inner"><span>BUILT AROUND YOU</span><span>Private image handling</span><span>Clear, cautious language</span><span>Simple everyday routines</span></div></section>
+
+<section class="intro-section wrap" id="how">
+  <div class="section-label">01 / A QUIETER KIND OF SKINCARE</div>
+  <div class="intro-grid">
+    <h2>Less guessing.<br /><em>More understanding.</em></h2>
+    <div><p>Start with a clear photo. Get a gentle read on visible characteristics, a straightforward routine, and product ideas that fit your preferences.</p><a class="text-link" href="{{ url_for('register') }}">Create your journal <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+  </div>
+  <div class="steps-grid">
+    <article class="step"><div class="step-top"><span>01</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div><h3>Share a photo</h3><p>Upload a photo or use your camera. We check image quality before continuing.</p></article>
+    <article class="step"><div class="step-top"><span>02</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v1"/><path d="M12 14v1"/></svg></div><h3>Explore observations</h3><p>See cautious, image-based notes with confidence and quality clearly shown.</p></article>
+    <article class="step"><div class="step-top"><span>03</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div><h3>Build your routine</h3><p>Get uncomplicated routine ideas and product categories tailored to your results.</p></article>
+  </div>
+</section>
+
+<section class="feature-band" id="products">
+  <div class="wrap feature-inner">
+    <div>
+      <div class="section-label">02 / EVERYDAY, MADE PERSONAL</div>
+      <h2>A routine that feels<br /><em>like it belongs to you.</em></h2>
+      <p>Skin type, sensitivity and preferences shape the recommendations, so your next step feels considered, not overwhelming.</p>
+      <a class="button button-light" href="{{ url_for('register') }}">Find your starting point <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+    </div>
+    <div class="feature-list">
+      <div><span>01</span><p><b>Simple by default</b><br />A gentle cleanse, hydration, and daily sun protection.</p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+      <div><span>02</span><p><b>Preferences matter</b><br />Tell us what works for your skin and your shelf.</p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+      <div><span>03</span><p><b>No made-up listings</b><br />Recommendations are general care guidance, clearly labeled.</p><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="safety-section wrap" id="safety">
+  <div class="safety-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+  <div>
+    <span class="eyebrow">A NOTE ON CARE</span>
+    <h2>Helpful perspective.<br /><em>Not a diagnosis.</em></h2>
+    <p>DermaCare AI provides image-based skin observations and general product recommendations. It is not a medical diagnostic tool and should not replace professional medical advice. Persistent, severe, painful, rapidly changing or otherwise concerning symptoms deserve a qualified dermatologist's attention.</p>
+  </div>
+</section>
+
+<section class="closing-cta wrap">
+  <div><span class="eyebrow">YOUR SKIN, YOUR PACE</span><h2>Ready for a clearer<br />starting point?</h2></div>
+  <a class="button button-dark" href="{{ url_for('register') }}">Start your journal <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+</section>
+{% endblock %}
